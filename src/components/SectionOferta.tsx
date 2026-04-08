@@ -97,7 +97,7 @@ const SectionOferta = () => {
           </div>
 
           <div className="pt-4 flex justify-center">
-            <CTAButton className="text-center text-sm md:text-base px-5 md:px-10 py-4 max-w-[420px] w-full whitespace-nowrap">
+            <CTAButton className="text-center text-xs md:text-base px-4 md:px-10 py-4 max-w-[420px] w-full whitespace-normal break-words">
               VER LOS 42 PUNTOS DE CONTROL (17€)
             </CTAButton>
           </div>
