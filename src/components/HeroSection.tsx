@@ -1,60 +1,180 @@
-import { Instagram, Facebook, Linkedin } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import CTAButton from "./CTAButton";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useState, useEffect } from "react";
 
-const HeroSection = () => {
+const GlitchDashboard = ({ isVisible }: { isVisible: boolean }) => {
+  const [phase, setPhase] = useState<"glitch" | "clean">("glitch");
+
+  useEffect(() => {
+    if (!isVisible) return;
+    const timer = setTimeout(() => setPhase("clean"), 3000);
+    return () => clearTimeout(timer);
+  }, [isVisible]);
+
   return (
-    <section className="relative rounded-[2.5rem] overflow-hidden bg-muted my-12 animate-fade-in">
-      <div className="grid md:grid-cols-2 gap-6 md:gap-12 p-6 md:p-12 lg:p-16">
-        {/* Left side - Image */}
-        <div className="relative aspect-[4/3] md:aspect-auto rounded-[2rem] overflow-hidden animate-scale-in">
-          <img
-            src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?w=1920&q=80"
-            alt="Hero"
-            className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-          />
+    <div
+      className="rounded-2xl overflow-hidden border border-border/30 bg-card"
+      style={{
+        opacity: isVisible ? 1 : 0,
+        animation: isVisible ? "cinematic-rotate-in 1.5s ease-out 1.2s forwards" : "none",
+        animationFillMode: "both",
+      }}
+    >
+      {/* Glitch / broken dashboard */}
+      <div
+        className="relative transition-all duration-1000"
+        style={{
+          filter: phase === "glitch" ? "blur(1.5px) saturate(1.5) hue-rotate(10deg)" : "blur(0) saturate(1)",
+          transform: phase === "glitch" ? "scale(1.02)" : "scale(1)",
+        }}
+      >
+        {/* Dashboard header */}
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-border/20">
+          <div className="w-3 h-3 rounded-full bg-red-500/80" />
+          <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+          <div className="w-3 h-3 rounded-full bg-green-500/80" />
+          <span className="ml-2 text-muted-foreground text-xs font-mono">
+            {phase === "glitch" ? "business_manager.exe" : "diagnostico_decision.sys"}
+          </span>
         </div>
 
-        {/* Right side - Content */}
-        <div className="flex flex-col justify-center space-y-6 md:space-y-8">
-          <div className="space-y-4 md:space-y-6">
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-[1.1] tracking-tight animate-slide-down">
-              Journey Through Life's Spectrum
-            </h1>
-            <p className="text-muted-foreground text-lg md:text-xl leading-relaxed max-w-xl animate-slide-up stagger-1">
-              Welcome to Perspective's Blog: A Realm of Reflection, Inspiration, and Discovery. Where Words Illuminate
-              Paths of Meaning and Thoughts Unravel the Mysteries of Life's Spectrum.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 md:gap-6 pt-4 animate-slide-up stagger-2">
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 py-4 md:px-10 md:py-6 text-base font-medium transition-all hover:scale-105 w-full sm:w-auto">
-              Join Now
-            </Button>
-
-            <div className="flex items-center gap-4">
-              <a
-                href="#instagram"
-                className="w-12 h-12 rounded-full border-2 border-border hover:border-primary hover:bg-muted transition-all flex items-center justify-center hover:scale-110"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a
-                href="#facebook"
-                className="w-12 h-12 rounded-full border-2 border-border hover:border-primary hover:bg-muted transition-all flex items-center justify-center hover:scale-110"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a
-                href="#linkedin"
-                className="w-12 h-12 rounded-full border-2 border-border hover:border-primary hover:bg-muted transition-all flex items-center justify-center hover:scale-110"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
+        {phase === "glitch" ? (
+          <div className="p-4 md:p-6 space-y-3">
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { label: "ROAS", value: "4.8", color: "text-green-400" },
+                { label: "CPA", value: "€12", color: "text-green-400" },
+                { label: "CTR", value: "3.2%", color: "text-green-400" },
+              ].map((m, i) => (
+                <div
+                  key={i}
+                  className="rounded-lg p-3 bg-background/50 text-center"
+                  style={{
+                    animation: "glitch-shake 0.3s ease-in-out infinite",
+                    animationDelay: `${i * 0.1}s`,
+                  }}
+                >
+                  <p className="text-[10px] text-muted-foreground font-mono uppercase">{m.label}</p>
+                  <p className={`text-lg font-bold font-mono ${m.color}`}>{m.value}</p>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center justify-center gap-2 py-2">
+              <span className="text-red-400 font-mono text-xs animate-pulse">⚠ SISTEMA REAL: DESCONOCIDO</span>
             </div>
           </div>
+        ) : (
+          <div className="p-4 md:p-6">
+            <div className="grid grid-cols-7 gap-1.5 md:gap-2">
+              {["Avatar", "Venta", "Objeciones", "Contenido", "Audiencia", "Técnico", "Finanzas"].map((block, i) => (
+                <div
+                  key={i}
+                  className="rounded-md p-2 md:p-3 text-center border border-primary/30 bg-background/50"
+                  style={{
+                    opacity: 0,
+                    animation: `cinematic-scale 0.5s ease-out ${0.2 + i * 0.15}s forwards`,
+                    animationFillMode: "both",
+                  }}
+                >
+                  <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-primary/20 border border-primary/40 mx-auto mb-1" />
+                  <p className="text-[8px] md:text-[10px] text-muted-foreground font-grotesk leading-tight">{block}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-center text-primary/60 font-mono text-xs mt-3">
+              ✓ 42 puntos de control activos
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const HeroSection = () => {
+  const { ref, isVisible } = useScrollReveal(0.1);
+
+  return (
+    <section ref={ref} className="py-12 md:py-20 pt-6 px-[10px]">
+      <div className="max-w-4xl mx-auto">
+        {/* Tagline */}
+        <p
+          className="text-primary font-grotesk text-sm md:text-base font-semibold text-center mb-3 uppercase tracking-[0.2em]"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            animation: isVisible ? "cinematic-fade 1s ease-out forwards" : "none",
+          }}
+        >
+          DIAGNÓSTICO DE DECISIÓN
+        </p>
+
+        {/* Headline */}
+        <h1
+          className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-3xl md:text-5xl lg:text-6xl text-center leading-tight mb-4"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            animation: isVisible ? "cinematic-blur-in 1.8s ease-out 0.2s forwards" : "none",
+            animationFillMode: "both",
+          }}
+        >
+          TU BUSINESS MANAGER TE MIENTE.
+        </h1>
+
+        {/* Sub-headline */}
+        <p
+          className="text-foreground/70 font-grotesk text-base md:text-xl text-center leading-snug mb-6 max-w-3xl mx-auto"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            animation: isVisible ? "cinematic-fade 1.2s ease-out 0.4s forwards" : "none",
+            animationFillMode: "both",
+          }}
+        >
+          Estás tomando decisiones de 1.000€ mirando una fotografía de 3 céntimos.
+        </p>
+
+        {/* Body copy — stacked, no connectors */}
+        <div
+          className="max-w-2xl mx-auto space-y-1 mb-8 text-center"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            animation: isVisible ? "cinematic-clip-reveal 1.5s ease-out 0.6s forwards" : "none",
+            animationFillMode: "both",
+          }}
+        >
+          {[
+            "El 90% de los gestores comete el mismo error fatal.",
+            "Suben el presupuesto. Cambian creativos.",
+            "El margen desaparece.",
+            "Escalar un sistema roto no es crecer. Es amplificar el error.",
+          ].map((line, i) => (
+            <p
+              key={i}
+              className={`font-grotesk text-base md:text-lg ${
+                i === 3 ? "text-foreground font-semibold pt-2" : "text-foreground/75"
+              }`}
+            >
+              {line}
+            </p>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div
+          className="flex justify-center mb-8"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            animation: isVisible ? "cinematic-up 1s ease-out 0.9s forwards" : "none",
+            animationFillMode: "both",
+          }}
+        >
+          <CTAButton className="w-full md:w-auto text-center whitespace-nowrap text-xs md:text-base">
+            Ver los 42 puntos de control (17€)
+          </CTAButton>
+        </div>
+
+        {/* Visual Element — Glitch dashboard */}
+        <div className="max-w-lg mx-auto">
+          <GlitchDashboard isVisible={isVisible} />
         </div>
       </div>
     </section>
