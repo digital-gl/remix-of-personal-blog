@@ -1,6 +1,7 @@
 import CTAButton from "./CTAButton";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState, useEffect } from "react";
+import heroPhoto from "@/assets/hero-photo.png";
 
 const GlitchDashboard = ({ isVisible }: { isVisible: boolean }) => {
   const [phase, setPhase] = useState<"glitch" | "clean">("glitch");
@@ -69,7 +70,7 @@ const GlitchDashboard = ({ isVisible }: { isVisible: boolean }) => {
               {["Avatar", "Venta", "Objeciones", "Contenido", "Audiencia", "Técnico", "Finanzas"].map((block, i) => (
                 <div
                   key={i}
-                  className="rounded-md p-2 md:p-3 text-center border border-primary/30 bg-background/50"
+                  className="rounded-md p-2 md:p-3 text-center border border-primary/30 bg-background/50 overflow-hidden"
                   style={{
                     opacity: 0,
                     animation: `cinematic-scale 0.5s ease-out ${0.2 + i * 0.15}s forwards`,
@@ -131,6 +132,22 @@ const HeroSection = () => {
         >
           Estás tomando decisiones de 1.000€ mirando una fotografía de 3 céntimos.
         </p>
+
+        {/* Hero photo */}
+        <div
+          className="flex justify-center mb-6"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            animation: isVisible ? "cinematic-fade 1.2s ease-out 0.5s forwards" : "none",
+            animationFillMode: "both",
+          }}
+        >
+          <img
+            src={heroPhoto}
+            alt="Especialista en diagnóstico de decisión"
+            className="w-40 h-40 md:w-52 md:h-52 rounded-full object-cover border-2 border-primary/30"
+          />
+        </div>
 
         {/* Body copy — stacked, no connectors */}
         <div
