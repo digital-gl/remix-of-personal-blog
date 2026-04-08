@@ -171,8 +171,8 @@ const SectionAgitacion = () => {
         <div
           className="flex justify-center pt-4"
           style={{
-            opacity: isVisible ? 1 : 0,
-            animation: isVisible ? "cinematic-up 1s ease-out 7s forwards" : "none",
+            opacity: bottomVisible ? 1 : 0,
+            animation: bottomVisible ? "cinematic-up 1s ease-out 0.5s forwards" : "none",
             animationFillMode: "both",
           }}
         >
