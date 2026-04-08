@@ -145,13 +145,13 @@ const HeroSection = () => {
           <img
             src={heroPhoto}
             alt="Especialista en diagnóstico de decisión"
-            className="w-40 h-40 md:w-52 md:h-52 rounded-full object-cover border-2 border-primary/30"
+            className="w-48 h-48 md:w-60 md:h-60 rounded-full object-cover"
           />
         </div>
 
-        {/* Body copy — stacked, no connectors */}
+        {/* Body copy — first 3 lines */}
         <div
-          className="max-w-2xl mx-auto space-y-1 mb-8 text-center"
+          className="max-w-2xl mx-auto space-y-1 mb-4 text-center"
           style={{
             opacity: isVisible ? 1 : 0,
             animation: isVisible ? "cinematic-clip-reveal 1.5s ease-out 0.6s forwards" : "none",
@@ -162,14 +162,8 @@ const HeroSection = () => {
             "El 90% de los gestores comete el mismo error fatal.",
             "Suben el presupuesto. Cambian creativos.",
             "El margen desaparece.",
-            "Escalar un sistema roto no es crecer. Es amplificar el error.",
           ].map((line, i) => (
-            <p
-              key={i}
-              className={`font-grotesk text-base md:text-lg ${
-                i === 3 ? "text-foreground font-semibold pt-2" : "text-foreground/75"
-              }`}
-            >
+            <p key={i} className="font-grotesk text-base md:text-lg text-foreground/75">
               {line}
             </p>
           ))}
@@ -177,7 +171,7 @@ const HeroSection = () => {
 
         {/* CTA */}
         <div
-          className="flex justify-center mb-8"
+          className="flex justify-center mb-4"
           style={{
             opacity: isVisible ? 1 : 0,
             animation: isVisible ? "cinematic-up 1s ease-out 0.9s forwards" : "none",
@@ -188,6 +182,18 @@ const HeroSection = () => {
             Ver los 42 puntos de control (17€)
           </CTAButton>
         </div>
+
+        {/* Final phrase */}
+        <p
+          className="font-grotesk text-base md:text-lg text-foreground font-semibold text-center mb-8"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            animation: isVisible ? "cinematic-fade 1.2s ease-out 1s forwards" : "none",
+            animationFillMode: "both",
+          }}
+        >
+          Escalar un sistema roto no es crecer. Es amplificar el error.
+        </p>
 
         {/* Visual Element — Glitch dashboard */}
         <div className="max-w-lg mx-auto">
