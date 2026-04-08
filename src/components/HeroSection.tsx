@@ -66,19 +66,19 @@ const GlitchDashboard = ({ isVisible }: { isVisible: boolean }) => {
           </div>
         ) : (
           <div className="p-4 md:p-6">
-            <div className="grid grid-cols-7 gap-1.5 md:gap-2">
+            <div className="flex flex-wrap justify-center gap-2 md:gap-3">
               {["Avatar", "Venta", "Objeciones", "Contenido", "Audiencia", "Técnico", "Finanzas"].map((block, i) => (
                 <div
                   key={i}
-                  className="rounded-md p-2 md:p-3 text-center border border-primary/30 bg-background/50 overflow-hidden"
+                  className="rounded-md p-2 md:p-3 text-center border border-primary/30 bg-background/50 w-16 md:w-20 flex flex-col items-center justify-center"
                   style={{
                     opacity: 0,
                     animation: `cinematic-scale 0.5s ease-out ${0.2 + i * 0.15}s forwards`,
                     animationFillMode: "both",
                   }}
                 >
-                  <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-primary/20 border border-primary/40 mx-auto mb-1" />
-                  <p className="text-[8px] md:text-[10px] text-muted-foreground font-grotesk leading-tight">{block}</p>
+                  <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-primary/20 border border-primary/40 mb-1" />
+                  <p className="text-[8px] md:text-[10px] text-muted-foreground font-grotesk leading-tight whitespace-nowrap">{block}</p>
                 </div>
               ))}
             </div>
