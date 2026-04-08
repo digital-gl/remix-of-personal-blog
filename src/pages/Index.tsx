@@ -1,14 +1,17 @@
+import { lazy, Suspense } from "react";
 import MarqueeBanner from "@/components/MarqueeBanner";
 import HeroSection from "@/components/HeroSection";
-import SectionAgitacion from "@/components/SectionAgitacion";
-import SectionProblema from "@/components/SectionProblema";
-import SectionSolucion from "@/components/SectionSolucion";
-import SectionOferta from "@/components/SectionOferta";
-import SectionCheckout from "@/components/SectionCheckout";
-import SectionGarantia from "@/components/SectionGarantia";
 import SectionDivider from "@/components/SectionDivider";
 import StickyBottomCTA from "@/components/StickyBottomCTA";
-import Footer from "@/components/Footer";
+
+// Lazy-load below-the-fold sections to reduce initial JS bundle
+const SectionAgitacion = lazy(() => import("@/components/SectionAgitacion"));
+const SectionProblema = lazy(() => import("@/components/SectionProblema"));
+const SectionSolucion = lazy(() => import("@/components/SectionSolucion"));
+const SectionOferta = lazy(() => import("@/components/SectionOferta"));
+const SectionCheckout = lazy(() => import("@/components/SectionCheckout"));
+const SectionGarantia = lazy(() => import("@/components/SectionGarantia"));
+const Footer = lazy(() => import("@/components/Footer"));
 
 const Index = () => {
   return (
@@ -16,20 +19,22 @@ const Index = () => {
       <StickyBottomCTA />
       <MarqueeBanner />
       <HeroSection />
-      <SectionDivider />
-      <SectionAgitacion />
-      <SectionDivider />
-      <SectionProblema />
-      <SectionDivider />
-      <SectionSolucion />
-      <SectionDivider />
-      <SectionOferta />
-      <SectionDivider />
-      <SectionCheckout />
-      <SectionDivider />
-      <SectionGarantia />
-      <SectionDivider />
-      <Footer />
+      <Suspense fallback={null}>
+        <SectionDivider />
+        <SectionAgitacion />
+        <SectionDivider />
+        <SectionProblema />
+        <SectionDivider />
+        <SectionSolucion />
+        <SectionDivider />
+        <SectionOferta />
+        <SectionDivider />
+        <SectionCheckout />
+        <SectionDivider />
+        <SectionGarantia />
+        <SectionDivider />
+        <Footer />
+      </Suspense>
     </div>
   );
 };

@@ -146,6 +146,11 @@ const HeroSection = () => {
             src={heroPhoto}
             alt="Especialista en diagnóstico de decisión"
             className="w-48 h-48 md:w-60 md:h-60 rounded-full object-cover"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            width={240}
+            height={240}
           />
         </div>
 
