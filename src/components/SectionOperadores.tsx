@@ -16,7 +16,7 @@ const SectionOperadores = () => {
 
   useEffect(() => {
     if (!isVisible) return;
-    const timeouts: NodeJS.Timeout[] = [];
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
     items.forEach((_, i) => {
       const timeout = setTimeout(() => {
         setRevealedCards(prev => [...prev, i]);

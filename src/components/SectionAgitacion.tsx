@@ -22,7 +22,7 @@ const SectionAgitacion = () => {
     const totalSteps = narrativeSteps.length;
     const startDelay = 800;
     const stepInterval = 900;
-    const timeouts: NodeJS.Timeout[] = [];
+  const timeouts: ReturnType<typeof setTimeout>[] = [];
 
     timeouts.push(setTimeout(() => setRevealedCards([0]), startDelay));
 
