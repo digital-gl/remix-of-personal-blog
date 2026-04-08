@@ -13,7 +13,9 @@ const narrativeSteps = [
 ];
 
 const SectionAgitacion = () => {
-  const { ref, isVisible } = useScrollReveal(0.1);
+  const { ref, isVisible } = useScrollReveal(0.05);
+  const { ref: midRef, isVisible: midVisible } = useScrollReveal(0.1);
+  const { ref: bottomRef, isVisible: bottomVisible } = useScrollReveal(0.1);
   const [revealedCards, setRevealedCards] = useState<number[]>([]);
   const [lineProgress, setLineProgress] = useState(0);
 
@@ -113,10 +115,11 @@ const SectionAgitacion = () => {
 
         {/* Conclusion */}
         <p
+          ref={midRef}
           className="text-foreground font-grotesk font-bold text-xl md:text-2xl text-center leading-snug"
           style={{
-            opacity: isVisible ? 1 : 0,
-            animation: isVisible ? "cinematic-blur-in 1.2s ease-out 5.5s forwards" : "none",
+            opacity: midVisible ? 1 : 0,
+            animation: midVisible ? "cinematic-blur-in 1.2s ease-out 0.3s forwards" : "none",
             animationFillMode: "both",
           }}
         >
@@ -125,10 +128,11 @@ const SectionAgitacion = () => {
 
         {/* Lo que ves / Lo que no ves */}
         <div
+          ref={bottomRef}
           className="grid grid-cols-1 md:grid-cols-2 gap-4 relative"
           style={{
-            opacity: isVisible ? 1 : 0,
-            animation: isVisible ? "cinematic-rotate-in 1.5s ease-out 6s forwards" : "none",
+            opacity: bottomVisible ? 1 : 0,
+            animation: bottomVisible ? "cinematic-rotate-in 1.5s ease-out 0.3s forwards" : "none",
             animationFillMode: "both",
           }}
         >
