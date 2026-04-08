@@ -96,7 +96,7 @@ const HeroSection = () => {
   const { ref, isVisible } = useScrollReveal(0.1);
 
   return (
-    <section ref={ref} className="py-12 md:py-20 pt-6 px-[10px]">
+    <section ref={ref} className="py-12 md:py-20 px-[10px] pt-[4px]">
       <div className="max-w-4xl mx-auto">
         {/* Tagline */}
         <p
