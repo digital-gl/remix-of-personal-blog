@@ -3,7 +3,8 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState, useEffect } from "react";
 import heroPhoto from "@/assets/hero-photo.png";
 
-const GlitchDashboard = ({ isVisible }: { isVisible: boolean }) => {
+const GlitchDashboard = () => {
+  const { ref: dashRef, isVisible } = useScrollReveal(0.3);
   const [phase, setPhase] = useState<"glitch" | "clean">("glitch");
 
   useEffect(() => {
@@ -13,7 +14,7 @@ const GlitchDashboard = ({ isVisible }: { isVisible: boolean }) => {
   }, [isVisible]);
 
   return (
-    <div
+    <div ref={dashRef}
       className="rounded-2xl overflow-hidden border border-border/30 bg-card"
       style={{
         opacity: isVisible ? 1 : 0,
@@ -154,24 +155,20 @@ const HeroSection = () => {
           />
         </div>
 
-        {/* Body copy — first 3 lines */}
+        {/* Body copy */}
         <div
-          className="max-w-2xl mx-auto space-y-1 mb-4 text-center"
+          className="max-w-2xl mx-auto mb-4 text-center"
           style={{
             opacity: isVisible ? 1 : 0,
             animation: isVisible ? "cinematic-clip-reveal 1.5s ease-out 0.6s forwards" : "none",
             animationFillMode: "both",
           }}
         >
-          {[
-            "El 90% de los gestores comete el mismo error fatal.",
-            "Suben el presupuesto. Cambian creativos.",
-            "El margen desaparece.",
-          ].map((line, i) => (
-            <p key={i} className="font-grotesk text-base md:text-lg text-foreground/75">
-              {line}
-            </p>
-          ))}
+          <p className="font-grotesk text-base md:text-lg text-foreground/75">
+            El 90% de los gestores comete el mismo error fatal... Suben el presupuesto. Cambian creativos.
+            <br />
+            El margen desaparece.
+          </p>
         </div>
 
         {/* CTA */}
@@ -202,7 +199,7 @@ const HeroSection = () => {
 
         {/* Visual Element — Glitch dashboard */}
         <div className="max-w-lg mx-auto">
-          <GlitchDashboard isVisible={isVisible} />
+          <GlitchDashboard />
         </div>
       </div>
     </section>
