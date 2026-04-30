@@ -51,7 +51,7 @@ const SectionAgitacion = () => {
           }}
         >
           <h2 className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-3xl md:text-4xl">
-            No estás escalando. Estás amplificando un error oculto.
+            No estás escalando. Estás activando una Prueba de Estrés que no puedes ganar.
           </h2>
         </div>
 
@@ -145,9 +145,9 @@ const SectionAgitacion = () => {
           <div className="rounded-2xl p-6 bg-card border border-border/30 space-y-3">
             <p className="text-primary font-grotesk font-bold text-sm uppercase tracking-wider">LO QUE VES</p>
             <div className="space-y-2 font-mono text-sm text-foreground/90">
-              <p>ROAS → <span className="text-green-400">4.8</span></p>
-              <p>CPL → <span className="text-green-400">€2.1</span></p>
-              <p>Ventas → <span className="text-green-400">47</span></p>
+              <p>• ROAS Falso</p>
+              <p>• CPL que te ilusiona</p>
+              <p>• Ventas que no cubren el gasto</p>
             </div>
           </div>
 
@@ -160,9 +160,9 @@ const SectionAgitacion = () => {
           <div className="rounded-2xl p-6 bg-card border border-amber-500/30 space-y-3">
             <p className="text-amber-400 font-grotesk font-bold text-sm uppercase tracking-wider">LO QUE NO VES</p>
             <div className="space-y-2 font-mono text-sm text-foreground/90">
-              <p>Origen de demanda → <span className="text-amber-400">???</span></p>
-              <p>Presión soportada → <span className="text-amber-400">???</span></p>
-              <p>Demanda creada vs capturada → <span className="text-amber-400">???</span></p>
+              <p>• Impuesto de Escala de Meta</p>
+              <p>• Fricción estructural en el Checkout</p>
+              <p>• Tu base reprobando en el algoritmo</p>
             </div>
           </div>
         </div>
@@ -185,7 +185,7 @@ const SectionAgitacion = () => {
               hover:bg-primary/10 cursor-pointer"
             style={{ whiteSpace: "normal", textAlign: "center" }}
           >
-            ACCEDER AL DIAGNÓSTICO 17€
+            ACCEDER A LA MÁSCARA DE CORRECCIÓN (27€)
           </a>
         </div>
       </div>

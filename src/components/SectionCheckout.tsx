@@ -28,7 +28,7 @@ const SectionCheckout = () => {
               animationFillMode: "both",
             }}
           >
-            17€
+            27€
           </p>
           <p className="text-muted-foreground font-grotesk text-base md:text-lg">
             Menos de lo que quemas en Meta Ads en una mañana equivocada.
