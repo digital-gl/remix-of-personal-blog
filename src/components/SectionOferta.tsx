@@ -45,7 +45,7 @@ const SectionOferta = () => {
         </div>
 
         <h2
-          className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-3xl md:text-4xl text-center uppercase"
+          className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-2xl md:text-3xl text-center uppercase"
           style={{
             opacity: isVisible ? 1 : 0,
             animation: isVisible ? "cinematic-blur-in 1.5s ease-out 0.3s forwards" : "none",
@@ -144,20 +144,20 @@ const SectionOferta = () => {
           </div>
 
           <div className="pt-4 flex flex-col items-center gap-8">
-            <CTAButton className="text-center text-sm md:text-lg px-6 md:px-12 py-5 max-w-[500px] w-full bg-primary text-background font-bold hover:bg-primary/90 transition-all uppercase">
-              QUIERO BLINDAR MI CUENTA AHORA (27€)
+            <CTAButton className="text-center text-sm md:text-lg px-6 md:px-12 py-5 max-w-[500px] w-full bg-primary text-background font-bold hover:bg-primary/90 transition-all uppercase whitespace-normal h-auto min-h-[64px]">
+              QUIERO APLICAR LA MÁSCARA AGORA
             </CTAButton>
             
             <div 
               className="text-center max-w-lg mx-auto"
               style={{
                 opacity: 0,
-                animation: isVisible ? `cinematic-fade 1.5s ease-out ${1.8 + valueStack.length * 1.5 + 1.5}s forwards` : "none",
+                animation: isVisible ? `cinematic-fade 1.5s ease-out ${1.2 + valueStack.length * 0.8 + 0.3}s forwards` : "none",
                 animationFillMode: "both",
               }}
             >
               <p className="text-foreground/70 font-grotesk text-base md:text-lg leading-relaxed italic">
-                La decisión es tuya. Puedes cerrar esta página. Seguir gastando 100€ diarios en pruebas ciegas. Invertir 27€ ahora. Eliminar el Impuesto de Escala. Tú decides. Tu negocio.
+                La decisión es tuya. Puedes seguir gastando 100€ diarios en pruebas ciegas. Invertir 27€ ahora. Eliminar el Impuesto de Escala. Tú decides. Tu negocio.
               </p>
             </div>
           </div>
