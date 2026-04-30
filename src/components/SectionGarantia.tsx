@@ -38,14 +38,15 @@ const SectionGarantia = () => {
           </h3>
 
           <div
-            className="space-y-4 font-grotesk text-lg text-foreground/85 leading-relaxed text-left"
+            className="space-y-4 font-grotesk text-lg text-foreground/85 leading-relaxed text-center"
             style={{
               opacity: isVisible ? 1 : 0,
               animation: isVisible ? "cinematic-clip-reveal 1.5s ease-out 1s forwards" : "none",
               animationFillMode: "both",
             }}
           >
-            <p>Tienes 15 días. Pruébalo. Si no detectas al menos 3 fugas críticas en tu sistema, te devuelvo cada céntimo. Sin preguntas.</p>
+            <p>El riesgo no son los 27€. El riesgo es seguir operando en la oscuridad mientras Zuckerberg se queda con tu margen.</p>
+            <p className="text-muted-foreground text-base">Tienes 15 días. Pruébalo. Si no detectas al menos 3 fugas críticas en tu sistema, te devuelvo cada céntimo. Sin preguntas.</p>
           </div>
 
           <div
