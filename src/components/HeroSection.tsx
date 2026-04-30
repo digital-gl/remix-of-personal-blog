@@ -131,7 +131,7 @@ const HeroSection = () => {
             animationFillMode: "both",
           }}
         >
-          Estás tomando decisiones de 1.000€ mirando una fotografía de 3 céntimos.
+          No es falta de creativos. Es el "Impuesto de Escala" de Zuckerberg. Detecta cada fuga de tu operación con la Máscara de Corrección Algorítmica antes de perder un euro más.
         </p>
 
         {/* Hero photo */}
@@ -145,7 +145,7 @@ const HeroSection = () => {
         >
           <img
             src={heroPhoto}
-            alt="Especialista en diagnóstico de decisión"
+            alt="La Plantilla RIGOR"
             className="w-48 h-48 md:w-60 md:h-60 rounded-full object-cover"
             loading="eager"
             fetchPriority="high"
@@ -153,22 +153,6 @@ const HeroSection = () => {
             width={240}
             height={240}
           />
-        </div>
-
-        {/* Body copy */}
-        <div
-          className="max-w-2xl mx-auto mb-4 text-center"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            animation: isVisible ? "cinematic-clip-reveal 1.5s ease-out 0.6s forwards" : "none",
-            animationFillMode: "both",
-          }}
-        >
-          <p className="font-grotesk text-base md:text-lg text-foreground/75">
-            El 90% de los gestores comete el mismo error fatal... Suben el presupuesto. Cambian creativos.
-            <br />
-            El margen desaparece.
-          </p>
         </div>
 
         {/* CTA */}
@@ -180,9 +164,14 @@ const HeroSection = () => {
             animationFillMode: "both",
           }}
         >
-          <CTAButton className="w-full md:w-auto text-center whitespace-nowrap text-xs md:text-base">
-            Ver los 42 puntos de control (17€)
-          </CTAButton>
+          <div className="flex flex-col items-center gap-3 w-full md:w-auto">
+            <CTAButton className="w-full md:w-auto text-center whitespace-nowrap text-xs md:text-base">
+              DESCARGAR LA PLANTILLA RIGOR (27€)
+            </CTAButton>
+            <p className="text-muted-foreground font-grotesk text-xs md:text-sm text-center">
+              Acceso inmediato. Menos de lo que quemas en un solo test fallido.
+            </p>
+          </div>
         </div>
 
         {/* Final phrase */}
