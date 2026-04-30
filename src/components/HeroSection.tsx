@@ -36,7 +36,7 @@ const GlitchDashboard = () => {
           <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
           <div className="w-3 h-3 rounded-full bg-green-500/80" />
           <span className="ml-2 text-muted-foreground text-xs font-mono">
-            {phase === "glitch" ? "business_manager.exe" : "diagnostico_decision.sys"}
+            {phase === "glitch" ? "business_manager.exe" : "La Plantilla Rigor protegerá tu campaña para que pueda escalar."}
           </span>
         </div>
 
@@ -119,7 +119,7 @@ const HeroSection = () => {
             animationFillMode: "both",
           }}
         >
-          TU BUSINESS MANAGER TE MIENTE.
+          ¿Por qué tu campaña obtiene ganancias con 50 € y pierde dinero con 150 €, 500 € y 1000 €?
         </h1>
 
         {/* Sub-headline */}
@@ -131,7 +131,7 @@ const HeroSection = () => {
             animationFillMode: "both",
           }}
         >
-          No es falta de creativos. Es el "Impuesto de Escala" de Zuckerberg. Detecta cada fuga de tu operación con la Máscara de Corrección Algorítmica antes de perder un euro más.
+          Porque la escala depende de 7 bloques estructurales. Si uno está roto, Meta te castiga.
         </p>
 
         {/* Hero photo */}
@@ -169,7 +169,7 @@ const HeroSection = () => {
               DESCARGAR LA PLANTILLA RIGOR (27€)
             </CTAButton>
             <p className="text-muted-foreground font-grotesk text-xs md:text-sm text-center">
-              Acceso inmediato. Menos de lo que quemas en un solo test fallido.
+              Descarga inmediata. Cuesta menos de lo que quemas en Meta en una mañana equivocada.
             </p>
           </div>
         </div>
@@ -183,7 +183,7 @@ const HeroSection = () => {
             animationFillMode: "both",
           }}
         >
-          Escalar un sistema roto no es crecer. Es amplificar el error.
+          Aplica esta máscara técnica y descubre exactamente dónde está tu error antes de inyectar más dinero.
         </p>
 
         {/* Visual Element — Glitch dashboard */}
