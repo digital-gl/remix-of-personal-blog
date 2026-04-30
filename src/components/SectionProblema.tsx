@@ -136,11 +136,10 @@ const SectionProblema = () => {
   const { ref, isVisible } = useScrollReveal(0.12);
 
   const lines = [
-    "Miras el ROAS. Miras el CPA.",
-    "Eso es una fotografía. Estática. Falsa.",
-    "Tu negocio es un sistema en movimiento.",
-    "Si tu avatar falla. Si tu embudo filtra.",
-    "La fotografía se ve bien. El banco está vacío.",
+    "Escalar a ciegas es financiar tu propia quiebra.",
+    "Descubrir el error mirando las métricas rojas de Meta es llegar tarde. El dinero ya se evaporó.",
+    "El Administrador de Anuncios solo te muestra la autopsia.",
+    "La Máscara de Corrección te da el diagnóstico exacto antes de inyectar el presupuesto.",
   ];
 
   return (
@@ -150,13 +149,14 @@ const SectionProblema = () => {
           {/* Left: Text */}
           <div className="space-y-6">
             <h2
-              className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-3xl md:text-4xl"
+              className="font-grotesk font-bold text-3xl md:text-4xl"
               style={{
                 opacity: isVisible ? 1 : 0,
                 animation: isVisible ? "cinematic-blur-in 1.5s ease-out forwards" : "none",
               }}
             >
-              EL SÍNDROME DE LA FOTOGRAFÍA.
+              <span className="text-primary glow-primary-text block">EL DIAGNÓSTICO PREVIO</span>
+              <span className="text-foreground">VS. LA AUTOPSIA FINANCIERA.</span>
             </h2>
 
             <div className="space-y-3">
