@@ -94,7 +94,7 @@ const SectionOferta = () => {
                     {item.label}
                   </p>
                 </div>
-                <div className="relative flex-shrink-0 self-end md:self-center">
+                <div className="relative flex-shrink-0 self-center md:self-center">
                   <p 
                     className="font-grotesk text-lg md:text-2xl font-bold transition-colors duration-300"
                     style={{
