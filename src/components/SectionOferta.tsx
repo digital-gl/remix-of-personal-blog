@@ -14,13 +14,13 @@ const SectionOferta = () => {
     <section ref={ref} className="py-20 md:py-28 px-6">
       <div className="max-w-3xl mx-auto space-y-10">
         <h2
-          className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-3xl md:text-4xl text-center"
+          className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-3xl md:text-4xl text-center uppercase"
           style={{
             opacity: isVisible ? 1 : 0,
             animation: isVisible ? "cinematic-blur-in 1.5s ease-out forwards" : "none",
           }}
         >
-          LA PLANTILLA RIGOR: EL SISTEMA DE ALFORRIA ALGORÍTMICA.
+          OBTÉN UNA FOTOGRAFÍA EXACTA DE TU ESTRUCTURA EN UN VISTAZO.
         </h2>
 
         <div
@@ -31,7 +31,7 @@ const SectionOferta = () => {
             animationFillMode: "both",
           }}
         >
-          <p>No es un curso. Es una auditoría técnica de 7 pilares que blinda tu cuenta.</p>
+          <p>Cero teoría. Cero cursos interminables. 100% ejecución táctica. Descargas. Escaneas. Ejecutas.</p>
         </div>
 
         <div
@@ -43,61 +43,76 @@ const SectionOferta = () => {
             animationFillMode: "both",
           }}
         >
-          <p className="text-foreground/80 font-grotesk text-lg">
-            La auditoría completa. Descarga inmediata. Por sólo:
-          </p>
-
-          <div className="relative">
-            <p
-              className="text-muted-foreground font-grotesk text-2xl line-through"
-              style={{
-                opacity: 0,
-                animation: isVisible ? "price-slash 2.5s ease-out 1.5s forwards" : "none",
-                animationFillMode: "both",
-              }}
-            >
-              29 euros
-            </p>
-            <p
-              className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-6xl md:text-7xl"
-              style={{
-                opacity: 0,
-                animation: isVisible ? "price-reveal 2s ease-out 1.8s forwards" : "none",
-                animationFillMode: "both",
-              }}
-            >
-              27€
-            </p>
-          </div>
-
-          <p className="text-muted-foreground font-grotesk text-base">
-            Cuesta menos de lo que quemas en Meta en una mañana equivocada.
-          </p>
-
-          <div className="space-y-3 text-left">
-            {checkmarks.map((text, i) => (
+          <div className="space-y-4 text-left max-w-xl mx-auto">
+            {valueStack.map((item, i) => (
               <div
                 key={i}
-                className="flex items-start gap-3 p-3 rounded-lg bg-background/80"
+                className="flex items-center justify-between gap-4 p-4 rounded-lg bg-background/80 border border-primary/10 shadow-sm"
                 style={{
                   opacity: isVisible ? 1 : 0,
                   animation: isVisible
-                    ? `cinematic-left 0.8s ease-out ${3 + i * 0.2}s forwards`
+                    ? `cinematic-left 0.8s ease-out ${1.5 + i * 0.2}s forwards`
                     : "none",
                   animationFillMode: "both",
                 }}
               >
-                <Check className="w-5 h-5 mt-1 flex-shrink-0 text-primary" />
-                <p className="text-foreground/90 font-grotesk text-base">{text}</p>
+                <div className="flex items-center gap-3">
+                  <Check className="w-5 h-5 flex-shrink-0 text-primary" />
+                  <p className="text-foreground font-grotesk text-base md:text-lg font-medium">
+                    {item.label}
+                  </p>
+                </div>
+                <p className="text-muted-foreground font-grotesk text-sm whitespace-nowrap">
+                  Valor Real: {item.value}
+                </p>
               </div>
             ))}
           </div>
 
+          <div className="pt-6 space-y-2">
+            <p
+              className="text-muted-foreground font-grotesk text-xl line-through"
+              style={{
+                opacity: 0,
+                animation: isVisible ? "price-slash 2.5s ease-out 2s forwards" : "none",
+                animationFillMode: "both",
+              }}
+            >
+              Valor Total: 97€
+            </p>
+            <div
+              className="space-y-1"
+              style={{
+                opacity: 0,
+                animation: isVisible ? "price-reveal 2s ease-out 2.3s forwards" : "none",
+                animationFillMode: "both",
+              }}
+            >
+              <p className="text-primary font-grotesk text-sm uppercase tracking-wider font-bold">Tu Precio Hoy:</p>
+              <p className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-6xl md:text-8xl">
+                27€
+              </p>
+            </div>
+          </div>
+
           <div className="pt-4 flex justify-center">
-            <CTAButton className="text-center text-xs md:text-base px-4 md:px-10 py-4 max-w-[420px] w-full whitespace-normal break-words">
-              VER LOS 42 PUNTOS DE CONTROL (27€)
+            <CTAButton className="text-center text-sm md:text-lg px-6 md:px-12 py-5 max-w-[500px] w-full bg-primary text-background font-bold hover:bg-primary/90 transition-all uppercase">
+              QUIERO BLINDAR MI CUENTA AHORA (27€)
             </CTAButton>
           </div>
+        </div>
+
+        <div 
+          className="text-center max-w-lg mx-auto space-y-2"
+          style={{
+            opacity: 0,
+            animation: isVisible ? "cinematic-fade 1.5s ease-out 3s forwards" : "none",
+            animationFillMode: "both",
+          }}
+        >
+          <p className="text-muted-foreground font-grotesk text-sm leading-relaxed italic opacity-80">
+            La decisión es tuya. Puedes cerrar esta página. Seguir gastando 100€ diarios en pruebas ciegas. Invertir 27€ ahora. Blindar tu cuenta. Eliminar el Impuesto de Escala. Tú decides. Tu negocio.
+          </p>
         </div>
       </div>
     </section>
