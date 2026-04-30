@@ -328,12 +328,14 @@ const SectionSolucion = () => {
           ))}
         </div>
 
+        <VerdictBlock isVisible={isVisible} />
+
         {/* Total counter / "42 Points" Block */}
         <div
           className="grid grid-cols-1 md:grid-cols-2 gap-4"
           style={{
             opacity: isVisible ? 1 : 0,
-            animation: isVisible ? "cinematic-up 1s ease-out 4.5s forwards" : "none",
+            animation: isVisible ? "cinematic-up 1s ease-out 7.2s forwards" : "none",
             animationFillMode: "both",
           }}
         >
@@ -353,7 +355,7 @@ const SectionSolucion = () => {
           className="text-center"
           style={{
             opacity: isVisible ? 1 : 0,
-            animation: isVisible ? "cinematic-fade 1s ease-out 4.8s forwards" : "none",
+            animation: isVisible ? "cinematic-fade 1s ease-out 7.5s forwards" : "none",
             animationFillMode: "both",
           }}
         >
@@ -361,8 +363,6 @@ const SectionSolucion = () => {
             Sin ambigüedad. Sin zonas grises. El sistema escanea. Tú decides. Escala o corrige.
           </p>
         </div>
-
-        <VerdictBlock isVisible={isVisible} />
 
         {/* CTA */}
         <div
