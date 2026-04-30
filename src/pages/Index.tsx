@@ -5,9 +5,9 @@ import SectionDivider from "@/components/SectionDivider";
 import StickyBottomCTA from "@/components/StickyBottomCTA";
 
 // Lazy-load below-the-fold sections to reduce initial JS bundle
-const SectionAgitacion = lazy(() => import("@/components/SectionAgitacion"));
-const SectionProblema = lazy(() => import("@/components/SectionProblema"));
 const SectionSolucion = lazy(() => import("@/components/SectionSolucion"));
+const SectionProblema = lazy(() => import("@/components/SectionProblema"));
+const SectionAgitacion = lazy(() => import("@/components/SectionAgitacion"));
 const SectionOferta = lazy(() => import("@/components/SectionOferta"));
 const SectionCheckout = lazy(() => import("@/components/SectionCheckout"));
 const SectionGarantia = lazy(() => import("@/components/SectionGarantia"));
@@ -21,11 +21,12 @@ const Index = () => {
       <HeroSection />
       <Suspense fallback={null}>
         <SectionDivider />
-        <SectionAgitacion />
+        <SectionSolucion />
         <SectionDivider />
         <SectionProblema />
         <SectionDivider />
-        <SectionSolucion />
+        {/* SectionAgitacion will be partially hidden, but it contains components we need to move */}
+        <SectionAgitacion />
         <SectionDivider />
         <SectionOferta />
         <SectionDivider />
