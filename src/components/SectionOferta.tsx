@@ -79,24 +79,40 @@ const SectionOferta = () => {
             {valueStack.map((item, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between gap-4 p-4 rounded-lg bg-background/80 border border-primary/10 shadow-sm"
+                className="flex items-center justify-between gap-4 p-4 rounded-lg bg-background/80 border border-primary/10 shadow-sm relative overflow-hidden"
                 style={{
-                  opacity: isVisible ? 1 : 0,
+                  opacity: 0,
                   animation: isVisible
-                    ? `cinematic-left 0.8s ease-out ${1.8 + i * 0.2}s forwards`
+                    ? `cinematic-left 0.6s ease-out ${1.8 + i * 1.5}s forwards`
                     : "none",
                   animationFillMode: "both",
                 }}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 pr-20">
                   <Check className="w-5 h-5 flex-shrink-0 text-primary" />
                   <p className="text-foreground font-grotesk text-sm md:text-base font-medium">
                     {item.label}
                   </p>
                 </div>
-                <p className="text-muted-foreground font-grotesk text-xs md:text-sm whitespace-nowrap">
-                  Valor: {item.value}
-                </p>
+                <div className="relative flex-shrink-0">
+                  <p 
+                    className="font-grotesk text-xl md:text-2xl font-bold transition-colors duration-500"
+                    style={{
+                      color: 'var(--primary)',
+                      animation: isVisible ? `price-to-grey 0.5s ease-out ${1.8 + i * 1.5 + 0.8}s forwards` : "none",
+                      animationFillMode: "both"
+                    }}
+                  >
+                    {item.value}
+                  </p>
+                  <div 
+                    className="absolute top-1/2 left-[-5%] right-[-5%] h-[2px] bg-muted-foreground/60 origin-left scale-x-0"
+                    style={{
+                      animation: isVisible ? `price-slash-horizontal 0.5s ease-out ${1.8 + i * 1.5 + 0.8}s forwards` : "none",
+                      animationFillMode: "both"
+                    }}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -106,7 +122,7 @@ const SectionOferta = () => {
               className="text-muted-foreground font-grotesk text-xl line-through"
               style={{
                 opacity: 0,
-                animation: isVisible ? "price-slash 2.5s ease-out 2.8s forwards" : "none",
+                animation: isVisible ? `price-slash 2s ease-out ${1.8 + valueStack.length * 1.5}s forwards` : "none",
                 animationFillMode: "both",
               }}
             >
@@ -116,7 +132,7 @@ const SectionOferta = () => {
               className="space-y-1"
               style={{
                 opacity: 0,
-                animation: isVisible ? "price-reveal 2s ease-out 3.2s forwards" : "none",
+                animation: isVisible ? `price-reveal 1.5s ease-out ${1.8 + valueStack.length * 1.5 + 0.5}s forwards` : "none",
                 animationFillMode: "both",
               }}
             >
@@ -127,24 +143,24 @@ const SectionOferta = () => {
             </div>
           </div>
 
-          <div className="pt-4 flex justify-center">
+          <div className="pt-4 flex flex-col items-center gap-8">
             <CTAButton className="text-center text-sm md:text-lg px-6 md:px-12 py-5 max-w-[500px] w-full bg-primary text-background font-bold hover:bg-primary/90 transition-all uppercase">
               QUIERO BLINDAR MI CUENTA AHORA (27€)
             </CTAButton>
+            
+            <div 
+              className="text-center max-w-lg mx-auto"
+              style={{
+                opacity: 0,
+                animation: isVisible ? `cinematic-fade 1.5s ease-out ${1.8 + valueStack.length * 1.5 + 1.5}s forwards` : "none",
+                animationFillMode: "both",
+              }}
+            >
+              <p className="text-foreground/70 font-grotesk text-base md:text-lg leading-relaxed italic">
+                La decisión es tuya. Puedes cerrar esta página. Seguir gastando 100€ diarios en pruebas ciegas. Invertir 27€ ahora. Eliminar el Impuesto de Escala. Tú decides. Tu negocio.
+              </p>
+            </div>
           </div>
-        </div>
-
-        <div 
-          className="text-center max-w-lg mx-auto space-y-2"
-          style={{
-            opacity: 0,
-            animation: isVisible ? "cinematic-fade 1.5s ease-out 4s forwards" : "none",
-            animationFillMode: "both",
-          }}
-        >
-          <p className="text-muted-foreground font-grotesk text-sm leading-relaxed italic opacity-80">
-            La decisión es tuya. Puedes cerrar esta página. Seguir gastando 100€ diarios en pruebas ciegas. Invertir 27€ ahora. Obtener tu puntuación exacta. Eliminar el Impuesto de Escala. Tú decides. Tu negocio.
-          </p>
         </div>
       </div>
     </section>
