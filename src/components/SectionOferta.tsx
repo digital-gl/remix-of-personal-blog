@@ -79,7 +79,7 @@ const SectionOferta = () => {
             {valueStack.map((item, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between gap-4 p-4 rounded-lg bg-background/80 border border-primary/10 shadow-sm relative overflow-hidden"
+                className="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 p-4 rounded-lg bg-background/80 border border-primary/10 shadow-sm relative overflow-hidden"
                 style={{
                   opacity: 0,
                   animation: isVisible
@@ -88,15 +88,15 @@ const SectionOferta = () => {
                   animationFillMode: "both",
                 }}
               >
-                <div className="flex items-center gap-3 pr-20">
+                <div className="flex items-center gap-3">
                   <Check className="w-5 h-5 flex-shrink-0 text-primary" />
                   <p className="text-foreground font-grotesk text-sm md:text-base font-medium">
                     {item.label}
                   </p>
                 </div>
-                <div className="relative flex-shrink-0">
+                <div className="relative flex-shrink-0 self-end md:self-center">
                   <p 
-                    className="font-grotesk text-xl md:text-2xl font-bold transition-colors duration-300"
+                    className="font-grotesk text-lg md:text-2xl font-bold transition-colors duration-300"
                     style={{
                       color: 'var(--primary)',
                       animation: isVisible ? `price-to-grey 0.3s ease-out ${1.2 + i * 0.8 + 0.4}s forwards` : "none",
