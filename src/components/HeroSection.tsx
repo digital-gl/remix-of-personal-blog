@@ -107,7 +107,7 @@ const HeroSection = () => {
             animation: isVisible ? "cinematic-fade 1s ease-out forwards" : "none",
           }}
         >
-          DIAGNÓSTICO DE DECISIÓN
+          LA PLANTILLA RIGOR
         </p>
 
         {/* Headline */}
