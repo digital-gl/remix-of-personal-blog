@@ -189,10 +189,10 @@ const SectionProblema = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block font-grotesk font-bold text-sm md:text-base px-6 py-3 rounded-lg 
-                  border-2 border-primary text-primary transition-all duration-300 hover:scale-105 
-                  hover:bg-primary/10 cursor-pointer"
+                  bg-primary text-black transition-all duration-300 hover:scale-105 
+                  hover:bg-primary/90 cursor-pointer shadow-[0_0_20px_rgba(155,255,0,0.3)]"
               >
-                VER LA PELÍCULA COMPLETA
+                APLICAR RIGOR A MI ESCALA AHORA
               </a>
             </div>
           </div>
