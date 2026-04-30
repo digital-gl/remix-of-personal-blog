@@ -1,4 +1,4 @@
-import { Camera } from "lucide-react";
+import { Activity } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export const ComparisonBoxes = () => {
