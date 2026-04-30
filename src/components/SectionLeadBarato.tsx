@@ -29,10 +29,7 @@ const SectionLeadBarato = () => {
           <div className="flex items-start gap-4">
             <AlertTriangle className="w-6 h-6 mt-1 flex-shrink-0 text-primary" />
             <div className="space-y-4 font-grotesk text-lg text-foreground/85 leading-relaxed">
-              <p>Hay una métrica que genera una falsa sensación de seguridad en publicidad digital:</p>
-              <p className="font-semibold text-foreground">El coste por lead bajo.</p>
-              <p>Cuando el CPL baja, parece que todo funciona. Parece que el sistema es sólido. Parece el momento de escalar.</p>
-              <p>Pero ese número no muestra toda la realidad.</p>
+              <p>Miras el ROAS. Miras el CPA. Eso es una fotografía estática. El algoritmo de Meta no lee fotos; lee sistemas. Si tu estructura tiene fugas, el "Botão Mágico" de Advantage+ solo acelerará tu quiebra. Necesitas rigor técnico, no esperanza.</p>
             </div>
           </div>
         </div>

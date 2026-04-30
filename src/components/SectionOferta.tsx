@@ -6,10 +6,13 @@ const SectionOferta = () => {
   const { ref, isVisible } = useScrollReveal(0.12);
 
   const checkmarks = [
-    "Acceso inmediato a la herramienta completa. 7 bloques. 42 puntos de control.",
-    "Cada bloque te dice exactamente qué mide y qué busca. Sin ambigüedad.",
-    "Al terminar sabes si debes escalar, optimizar o reconstruir. Bloque por bloque.",
-    "En una o dos horas tienes el resultado. No es un método. Es una radiografía.",
+    "Estrategia: El modelo que el algoritmo sí acepta.",
+    "Personas: El nivel de consciencia que el tráfico frío exige.",
+    "Objeciones: Lo que frena la conversión cuando subes presupuesto.",
+    "Distribución: El factor de autoridad que baja tu CPM.",
+    "Calidad: Cómo filtrar la basura del Advantage+.",
+    "Procesos: La ingeniería que soporta la escala.",
+    "Datos: El tracking real que no te miente.",
   ];
 
   return (
@@ -22,7 +25,7 @@ const SectionOferta = () => {
             animation: isVisible ? "cinematic-blur-in 1.5s ease-out forwards" : "none",
           }}
         >
-          ¿Cuánto te cuesta tomar una mala decisión?
+          LA PLANTILLA RIGOR: EL SISTEMA DE ALFORRIA ALGORÍTMICA.
         </h2>
 
         <div
@@ -33,8 +36,7 @@ const SectionOferta = () => {
             animationFillMode: "both",
           }}
         >
-          <p>¿Cuánto dinero has perdido en campañas que escalaste y dejaron de funcionar al día siguiente?</p>
-          <p>El problema no es la inversión en tráfico. Es la falta de un filtro de decisión.</p>
+          <p>No es un curso. Es una auditoría técnica de 7 pilares que blinda tu cuenta.</p>
         </div>
 
         <div
@@ -69,7 +71,7 @@ const SectionOferta = () => {
                 animationFillMode: "both",
               }}
             >
-              17€
+              27€
             </p>
           </div>
 
@@ -98,7 +100,7 @@ const SectionOferta = () => {
 
           <div className="pt-4 flex justify-center">
             <CTAButton className="text-center text-xs md:text-base px-4 md:px-10 py-4 max-w-[420px] w-full whitespace-normal break-words">
-              VER LOS 42 PUNTOS DE CONTROL (17€)
+              VER LOS 42 PUNTOS DE CONTROL (27€)
             </CTAButton>
           </div>
         </div>
