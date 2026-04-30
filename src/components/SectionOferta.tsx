@@ -83,7 +83,7 @@ const SectionOferta = () => {
                 style={{
                   opacity: 0,
                   animation: isVisible
-                    ? `cinematic-left 0.6s ease-out ${1.8 + i * 1.5}s forwards`
+                    ? `cinematic-left 0.4s ease-out ${1.2 + i * 0.8}s forwards`
                     : "none",
                   animationFillMode: "both",
                 }}
@@ -96,10 +96,10 @@ const SectionOferta = () => {
                 </div>
                 <div className="relative flex-shrink-0">
                   <p 
-                    className="font-grotesk text-xl md:text-2xl font-bold transition-colors duration-500"
+                    className="font-grotesk text-xl md:text-2xl font-bold transition-colors duration-300"
                     style={{
                       color: 'var(--primary)',
-                      animation: isVisible ? `price-to-grey 0.5s ease-out ${1.8 + i * 1.5 + 0.8}s forwards` : "none",
+                      animation: isVisible ? `price-to-grey 0.3s ease-out ${1.2 + i * 0.8 + 0.4}s forwards` : "none",
                       animationFillMode: "both"
                     }}
                   >
@@ -108,7 +108,7 @@ const SectionOferta = () => {
                   <div 
                     className="absolute top-1/2 left-[-5%] right-[-5%] h-[2px] bg-muted-foreground/60 origin-left scale-x-0"
                     style={{
-                      animation: isVisible ? `price-slash-horizontal 0.5s ease-out ${1.8 + i * 1.5 + 0.8}s forwards` : "none",
+                      animation: isVisible ? `price-slash-horizontal 0.3s ease-out ${1.2 + i * 0.8 + 0.4}s forwards` : "none",
                       animationFillMode: "both"
                     }}
                   />
@@ -122,7 +122,7 @@ const SectionOferta = () => {
               className="text-muted-foreground font-grotesk text-xl line-through"
               style={{
                 opacity: 0,
-                animation: isVisible ? `price-slash 2s ease-out ${1.8 + valueStack.length * 1.5}s forwards` : "none",
+                animation: isVisible ? `price-slash 1.5s ease-out ${1.2 + valueStack.length * 0.8}s forwards` : "none",
                 animationFillMode: "both",
               }}
             >
@@ -132,7 +132,7 @@ const SectionOferta = () => {
               className="space-y-1"
               style={{
                 opacity: 0,
-                animation: isVisible ? `price-reveal 1.5s ease-out ${1.8 + valueStack.length * 1.5 + 0.5}s forwards` : "none",
+                animation: isVisible ? `price-reveal 1s ease-out ${1.2 + valueStack.length * 0.8 + 0.3}s forwards` : "none",
                 animationFillMode: "both",
               }}
             >
