@@ -280,3 +280,13 @@ a[href*="lovable.dev"], iframe[src*="lovable.dev"], div[style*="Edit with Lovabl
   position: absolute !important;
   z-index: -9999 !important;
 }
+
+@keyframes price-slash-horizontal {
+  0% { transform: scaleX(0); opacity: 0; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes price-to-grey {
+  0% { color: var(--primary); }
+  100% { color: #4b5563; } /* text-muted-foreground aproximado */
+}
