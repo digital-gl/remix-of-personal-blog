@@ -1,16 +1,36 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ComparisonBoxes } from "./ComparisonBoxes";
 
 const CHECKOUT_URL = "https://pay.hotmart.com/G104619066X?off=c7hkwf9e&checkoutMode=10";
 
 const PixelReveal = ({ isVisible }: { isVisible: boolean }) => {
   const [revealed, setRevealed] = useState(false);
+  const [thermometerHeight, setThermometerHeight] = useState(0);
 
   useEffect(() => {
     if (!isVisible) return;
-    const timer = setTimeout(() => setRevealed(true), 2500);
-    return () => clearTimeout(timer);
+    
+    // Animate thermometer height first
+    const duration = 2500;
+    const startTime = Date.now();
+    
+    const animate = () => {
+      const now = Date.now();
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      setThermometerHeight(progress * 100);
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setRevealed(true);
+      }
+    };
+    
+    requestAnimationFrame(animate);
   }, [isVisible]);
 
   return (
@@ -18,68 +38,85 @@ const PixelReveal = ({ isVisible }: { isVisible: boolean }) => {
       className="rounded-2xl overflow-hidden border border-border/30 bg-card relative"
       style={{
         opacity: isVisible ? 1 : 0,
-        animation: isVisible ? "cinematic-rotate-in 1.5s ease-out 1s forwards" : "none",
+        animation: isVisible ? "cinematic-rotate-in 1.5s ease-out 0.5s forwards" : "none",
         animationFillMode: "both",
-        minHeight: "200px",
+        minHeight: "350px", // Increased min-height to show everything well
       }}
     >
       <div
-        className="p-6 md:p-8 flex flex-col items-center justify-center gap-4 transition-all duration-[1500ms]"
+        className="p-6 md:p-8 flex flex-col items-center justify-center gap-4 transition-all duration-1000"
         style={{
-          filter: revealed ? "blur(0)" : "blur(4px) brightness(1.2)",
-          transform: revealed ? "scale(1)" : "scale(1.8)",
+          filter: revealed ? "blur(0)" : "blur(0)", // Removed blur as requested
+          transform: revealed ? "scale(1)" : "scale(1)", // Removed sudden zoom
         }}
       >
         {revealed ? (
-          <>
-            <div className="w-full space-y-2">
-              {["Avatar", "Embudo", "Objeciones", "Contenido", "Audiencia", "Técnico", "Finanzas"].map((part, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-3 px-3 py-2 rounded-lg bg-background/50 border border-border/20"
-                  style={{
-                    opacity: 0,
-                    animation: `cinematic-left 0.6s ease-out ${i * 0.12}s forwards`,
-                    animationFillMode: "both",
-                  }}
-                >
-                  <div className="w-2 h-2 rounded-full bg-primary" />
-                  <span className="text-sm font-grotesk text-foreground/80">{part}</span>
-                  <div className="ml-auto flex gap-1">
-                    {Array.from({ length: 6 }).map((_, j) => (
-                      <div
-                        key={j}
-                        className="w-1.5 h-4 rounded-sm"
-                        style={{
-                          background: j < 3 + (i % 4) ? "hsl(72, 100%, 50%)" : "hsl(0, 0%, 15%)",
-                          opacity: 0.6 + j * 0.06,
-                        }}
-                      />
-                    ))}
-                  </div>
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="w-full space-y-2"
+          >
+            {["Avatar", "Embudo", "Objeciones", "Contenido", "Audiencia", "Técnico", "Finanzas"].map((part, i) => (
+              <div
+                key={i}
+                className="flex items-center gap-3 px-3 py-2 rounded-lg bg-background/50 border border-border/20"
+                style={{
+                  opacity: 0,
+                  animation: `cinematic-left 0.6s ease-out ${i * 0.1}s forwards`,
+                  animationFillMode: "both",
+                }}
+              >
+                <div className="w-2 h-2 rounded-full bg-primary" />
+                <span className="text-sm font-grotesk text-foreground/80">{part}</span>
+                <div className="ml-auto flex gap-1">
+                  {Array.from({ length: 6 }).map((_, j) => (
+                    <div
+                      key={j}
+                      className="w-1.5 h-4 rounded-sm"
+                      style={{
+                        background: j < 3 + (i % 4) ? "hsl(72, 100%, 50%)" : "hsl(0, 0%, 15%)",
+                        opacity: 0.6 + j * 0.06,
+                      }}
+                    />
+                  ))}
                 </div>
-              ))}
-            </div>
-            <p className="text-primary/60 font-mono text-xs mt-2">
+              </div>
+            ))}
+            <motion.p 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+              className="text-primary/60 font-mono text-xs mt-2 text-center"
+            >
               ✓ Sistema completo visible
-            </p>
-          </>
+            </motion.p>
+          </motion.div>
         ) : (
-          <div className="flex flex-col items-center gap-3">
-            <svg viewBox="0 0 60 120" className="w-12 h-24" fill="none">
-              <rect x="22" y="10" width="16" height="80" rx="8" fill="hsl(0, 0%, 12%)" stroke="hsl(0, 84%, 60%)" strokeWidth="1.5" />
-              <rect x="25" y="50" width="10" height="40" rx="5" fill="hsl(0, 84%, 60%)" opacity="0.8">
-                <animate attributeName="height" values="40;30;40" dur="1.5s" repeatCount="indefinite" />
-                <animate attributeName="y" values="50;60;50" dur="1.5s" repeatCount="indefinite" />
-              </rect>
-              <circle cx="30" cy="100" r="12" fill="hsl(0, 84%, 60%)" opacity="0.6">
-                <animate attributeName="opacity" values="0.6;0.9;0.6" dur="2s" repeatCount="indefinite" />
-              </circle>
-              <path d="M28 35 L32 40 L27 48 L33 55" stroke="hsl(0, 0%, 40%)" strokeWidth="1" opacity="0.6" />
-            </svg>
-            <p className="text-muted-foreground font-mono text-xs animate-pulse">
-              Ampliando vista...
-            </p>
+          <div className="flex flex-col items-center gap-6 py-10">
+            <div className="relative w-12 h-48">
+              {/* Thermometer Tube */}
+              <div className="absolute inset-0 bg-background/50 border-2 border-red-500/30 rounded-full overflow-hidden">
+                {/* Red Filling Line */}
+                <div 
+                  className="absolute bottom-0 left-0 right-0 bg-red-600 shadow-[0_0_15px_rgba(220,38,38,0.5)] transition-all duration-100 ease-linear"
+                  style={{ height: `${thermometerHeight}%` }}
+                />
+              </div>
+              
+              {/* Thermometer Bulb */}
+              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-red-600 border-2 border-red-500/30 shadow-[0_0_20px_rgba(220,38,38,0.4)] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-red-500 animate-pulse" />
+              </div>
+            </div>
+            
+            <div className="text-center space-y-2">
+              <p className="text-red-500 font-mono text-sm font-bold tracking-widest uppercase animate-pulse">
+                Escaneando sistema...
+              </p>
+              <p className="text-muted-foreground font-mono text-[10px] uppercase">
+                Detectando fallas estructurales
+              </p>
+            </div>
           </div>
         )}
       </div>
