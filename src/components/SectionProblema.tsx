@@ -94,9 +94,9 @@ const PixelReveal = ({ isVisible }: { isVisible: boolean }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
-              className="text-primary/60 font-mono text-xs mt-2 text-center"
+              className="text-primary font-mono text-xs mt-2 text-center"
             >
-              ✓ Sistema completo visible
+              ✓ Escáner preventivo completado
             </motion.p>
           </motion.div>
         ) : (
