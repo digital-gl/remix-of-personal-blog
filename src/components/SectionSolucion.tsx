@@ -147,21 +147,43 @@ const BlockToggle = ({
 
 const VerdictBlock = ({ isVisible }: { isVisible: boolean }) => {
   const [showX, setShowX] = useState(false);
+  const [displayText, setDisplayText] = useState("");
+  const fullText = "VEREDICTO: NO ESCALAR AÚN. Riesgo de pérdida algorítmica alto.";
 
   useEffect(() => {
     if (isVisible) {
-      const timer = setTimeout(() => setShowX(true), 6000);
+      // Last card index 6 finishes around 2s + 6*0.4s = 4.4s. 5s is safe for sequential appearance.
+      const timer = setTimeout(() => {
+        setShowX(true);
+      }, 5000);
       return () => clearTimeout(timer);
     }
   }, [isVisible]);
 
+  useEffect(() => {
+    if (showX) {
+      let current = "";
+      let index = 0;
+      const interval = setInterval(() => {
+        if (index < fullText.length) {
+          current += fullText[index];
+          setDisplayText(current);
+          index++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 35);
+      return () => clearInterval(interval);
+    }
+  }, [showX]);
+
   return (
     <div
-      className="rounded-2xl p-6 md:p-8 border-2 border-red-500/30 bg-black/40 relative overflow-hidden group"
+      className="rounded-2xl p-6 md:p-8 border-2 border-red-500/30 bg-black/40 relative overflow-hidden group min-h-[220px]"
       style={{
-        opacity: isVisible ? 1 : 0,
-        animation: isVisible ? "cinematic-up 1s ease-out 5.5s forwards" : "none",
-        animationFillMode: "both",
+        opacity: showX ? 1 : 0,
+        transform: showX ? "translateY(0)" : "translateY(20px)",
+        transition: "opacity 0.8s ease-out, transform 0.8s ease-out",
         boxShadow: "0 0 30px rgba(239, 68, 68, 0.15)",
       }}
     >
@@ -199,9 +221,9 @@ const VerdictBlock = ({ isVisible }: { isVisible: boolean }) => {
           </p>
           
           <div className="pt-2">
-            <div className="inline-block px-4 py-2 bg-red-500/10 border border-red-500/40 rounded-lg">
+            <div className="inline-block px-4 py-2 bg-red-500/10 border border-red-500/40 rounded-lg min-h-[50px] flex items-center">
               <p className="text-red-500 font-grotesk font-bold text-base md:text-lg tracking-wide uppercase">
-                VEREDICTO: NO ESCALAR AÚN. Riesgo de pérdida algorítmica alto.
+                {displayText}<span className="animate-pulse">_</span>
               </p>
             </div>
           </div>
