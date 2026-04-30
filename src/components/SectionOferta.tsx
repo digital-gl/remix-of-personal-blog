@@ -49,7 +49,7 @@ const SectionOferta = () => {
           }}
         >
           <p className="text-foreground/80 font-grotesk text-lg">
-            La auditoría completa. Descarga instantánea. Por sólo:
+            La auditoría completa. Descarga inmediata. Por sólo:
           </p>
 
           <div className="relative">
@@ -76,7 +76,7 @@ const SectionOferta = () => {
           </div>
 
           <p className="text-muted-foreground font-grotesk text-base">
-            Menos de lo que quemas en Meta Ads en una mañana equivocada.
+            Cuesta menos de lo que quemas en Meta en una mañana equivocada.
           </p>
 
           <div className="space-y-3 text-left">
