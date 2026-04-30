@@ -384,6 +384,23 @@ const SectionSolucion = () => {
             QUIERO APLICAR LA MÁSCARA AHORA (27€)
           </a>
         </div>
+        <div 
+          className="flex justify-center mt-12"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            animation: isVisible ? "cinematic-fade 1s ease-out 8s forwards" : "none",
+            animationFillMode: "both",
+          }}
+        >
+          <img 
+            src="https://qtbkvshbmqlszncxlcuc.supabase.co/storage/v1/object/public/dsl-uploads/VgwwcY4OnnTnyzgELGOV23cI2Qu1/4f96d97c-02b4-45a5-be95-b9a404b8bd8e.png"
+            alt="Desbloqueos inmediatos"
+            className="w-full max-w-2xl h-auto rounded-lg shadow-2xl border border-primary/20"
+            loading="lazy"
+            width={800}
+            height={450}
+          />
+        </div>
       </div>
     </section>
   );
