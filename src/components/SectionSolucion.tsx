@@ -1,6 +1,7 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState, useEffect } from "react";
-import { Check } from "lucide-react";
+import { Check, XCircle, AlertTriangle } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const CHECKOUT_URL = "https://pay.hotmart.com/G104619066X?off=c7hkwf9e&checkoutMode=10";
 
@@ -144,6 +145,72 @@ const BlockToggle = ({
   );
 };
 
+const VerdictBlock = ({ isVisible }: { isVisible: boolean }) => {
+  const [showX, setShowX] = useState(false);
+
+  useEffect(() => {
+    if (isVisible) {
+      const timer = setTimeout(() => setShowX(true), 6000);
+      return () => clearTimeout(timer);
+    }
+  }, [isVisible]);
+
+  return (
+    <div
+      className="rounded-2xl p-6 md:p-8 border-2 border-red-500/30 bg-black/40 relative overflow-hidden group"
+      style={{
+        opacity: isVisible ? 1 : 0,
+        animation: isVisible ? "cinematic-up 1s ease-out 5.5s forwards" : "none",
+        animationFillMode: "both",
+        boxShadow: "0 0 30px rgba(239, 68, 68, 0.15)",
+      }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-r from-red-500/5 to-transparent pointer-events-none" />
+      
+      <div className="relative flex flex-col md:flex-row items-center gap-6 md:gap-8">
+        <div className="flex-shrink-0 relative">
+          <AnimatePresence>
+            {showX && (
+              <motion.div
+                initial={{ scale: 0, rotate: -45, opacity: 0 }}
+                animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 200, damping: 15 }}
+                className="relative"
+              >
+                <div className="absolute inset-0 blur-xl bg-red-500/40 rounded-full animate-pulse" />
+                <XCircle className="w-20 h-20 md:w-24 md:h-24 text-red-500 relative z-10" strokeWidth={1.5} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div className="flex-1 text-center md:text-left space-y-2">
+          <div className="flex items-center justify-center md:justify-start gap-2 text-red-500 font-mono text-sm tracking-tighter animate-pulse">
+            <AlertTriangle className="w-4 h-4" />
+            <span>❌ ALERTA DE SISTEMA</span>
+          </div>
+          
+          <h4 className="text-white font-grotesk font-bold text-xl md:text-2xl leading-tight">
+            La Máscara de Corrección detectó <span className="text-red-500">2 fallas estructurales.</span>
+          </h4>
+          
+          <p className="text-muted-foreground font-mono text-xs md:text-sm uppercase tracking-wide">
+            Pilar 3 (Objeciones) y Pilar 6 (Técnico) están rotos.
+          </p>
+          
+          <div className="pt-2">
+            <div className="inline-block px-4 py-2 bg-red-500/10 border border-red-500/40 rounded-lg">
+              <p className="text-red-500 font-grotesk font-bold text-base md:text-lg tracking-wide uppercase">
+                VEREDICTO: NO ESCALAR AÚN. Riesgo de pérdida algorítmica alto.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const SectionSolucion = () => {
   const { ref, isVisible } = useScrollReveal(0.12);
 
@@ -273,12 +340,14 @@ const SectionSolucion = () => {
           </p>
         </div>
 
+        <VerdictBlock isVisible={isVisible} />
+
         {/* CTA */}
         <div
           className="flex justify-center pt-4"
           style={{
             opacity: isVisible ? 1 : 0,
-            animation: isVisible ? "cinematic-up 1s ease-out 5.2s forwards" : "none",
+            animation: isVisible ? "cinematic-up 1s ease-out 7.5s forwards" : "none",
             animationFillMode: "both",
           }}
         >
