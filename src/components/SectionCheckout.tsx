@@ -18,7 +18,7 @@ const SectionCheckout = () => {
           }}
         >
           <p className="text-foreground/80 font-grotesk text-lg md:text-xl leading-relaxed">
-            La auditoría completa. Descarga instantánea.
+            La auditoría completa. Descarga inmediata.
           </p>
           <p
             className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-6xl md:text-8xl"
@@ -31,7 +31,7 @@ const SectionCheckout = () => {
             27€
           </p>
           <p className="text-muted-foreground font-grotesk text-base md:text-lg">
-            Menos de lo que quemas en Meta Ads en una mañana equivocada.
+            Cuesta menos de lo que quemas en Meta en una mañana equivocada.
           </p>
         </div>
 
@@ -96,7 +96,7 @@ const SectionCheckout = () => {
           {[
             { icon: Lock, label: "Pago seguro" },
             { icon: ShieldCheck, label: "Garantía 15 días" },
-            { icon: CreditCard, label: "Acceso inmediato" },
+            { icon: CreditCard, label: "Descarga inmediata" },
           ].map((badge, i) => (
             <div key={i} className="flex flex-col items-center gap-1">
               <badge.icon className="w-5 h-5 text-muted-foreground/50" />
