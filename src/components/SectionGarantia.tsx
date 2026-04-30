@@ -34,7 +34,7 @@ const SectionGarantia = () => {
               animationFillMode: "both",
             }}
           >
-            Tienes 15 días para comprobarlo.
+            ¿CUÁNTO DINERO VAS A PERDER MAÑANA POR NO TENER ESTE FILTRO?
           </h3>
 
           <div
@@ -45,9 +45,7 @@ const SectionGarantia = () => {
               animationFillMode: "both",
             }}
           >
-            <p>Accede al diagnóstico y analízalo con honestidad. Si no cambia tu forma de interpretar métricas, puedes pedir reembolso sin complicaciones.</p>
-            <p>Pero el verdadero riesgo no son 17€, sino seguir invirtiendo sin saber si tu estructura soporta el crecimiento y tomar decisiones viendo solo una parte del sistema.</p>
-            <p className="text-gradient-yellow glow-yellow-text font-semibold">Ese error se paga en cada campaña.</p>
+            <p>Tienes 15 días. Pruébalo. Si no detectas al menos 3 fugas críticas en tu sistema, te devuelvo cada céntimo. Sin preguntas.</p>
           </div>
 
           <div
@@ -59,7 +57,7 @@ const SectionGarantia = () => {
             }}
           >
             <CTAButton className="w-full md:w-auto text-center whitespace-nowrap text-xs md:text-base">
-              DETENER LA ESCALADA DE ERRORES
+              APLICAR RIGOR A MI ESCALA AHORA
             </CTAButton>
           </div>
         </div>
