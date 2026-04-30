@@ -178,6 +178,7 @@ const SectionProblema = () => {
             </div>
 
             <div
+              className="flex justify-center md:justify-start"
               style={{
                 opacity: isVisible ? 1 : 0,
                 animation: isVisible ? "cinematic-up 1s ease-out 2.5s forwards" : "none",
@@ -188,11 +189,12 @@ const SectionProblema = () => {
                 href={CHECKOUT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block font-grotesk font-bold text-sm md:text-base px-6 py-3 rounded-lg 
+                className="inline-block font-grotesk font-bold text-sm md:text-base px-6 py-4 md:px-10 rounded-lg 
                   bg-primary text-black transition-all duration-300 hover:scale-105 
-                  hover:bg-primary/90 cursor-pointer shadow-[0_0_20px_rgba(155,255,0,0.3)]"
+                  hover:bg-primary/90 cursor-pointer shadow-[0_0_20px_rgba(155,255,0,0.3)] 
+                  text-center uppercase whitespace-normal max-w-[300px] md:max-w-none"
               >
-                APLICAR RIGOR A MI ESCALA AHORA
+                QUIERO APLICAR LA MÁSCARA AGORA
               </a>
             </div>
           </div>
