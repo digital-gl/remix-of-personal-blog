@@ -112,7 +112,7 @@ const HeroSection = () => {
 
         {/* Headline */}
         <h1
-          className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-3xl md:text-5xl lg:text-6xl text-center leading-tight mb-4"
+          className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-2xl md:text-4xl lg:text-5xl text-center leading-tight mb-4"
           style={{
             opacity: isVisible ? 1 : 0,
             animation: isVisible ? "cinematic-blur-in 1.8s ease-out 0.2s forwards" : "none",
