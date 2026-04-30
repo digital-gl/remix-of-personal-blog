@@ -163,9 +163,7 @@ const SectionProblema = () => {
               {lines.map((line, i) => (
                 <p
                   key={i}
-                  className={`font-grotesk text-base md:text-lg leading-relaxed ${
-                    i === 4 ? "text-foreground font-semibold" : "text-foreground/80"
-                  }`}
+                  className="font-grotesk text-base md:text-lg leading-relaxed text-foreground/80"
                   style={{
                     opacity: isVisible ? 1 : 0,
                     animation: isVisible
