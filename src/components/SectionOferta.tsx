@@ -143,8 +143,8 @@ const SectionOferta = () => {
             </div>
           </div>
 
-          <div className="pt-4 flex flex-col items-center gap-8">
-            <CTAButton className="text-center text-sm md:text-lg px-6 md:px-12 py-5 max-w-[500px] w-full bg-primary text-background font-bold hover:bg-primary/90 transition-all uppercase whitespace-normal h-auto min-h-[64px]">
+          <div className="pt-4 flex flex-col items-center gap-8 w-full">
+            <CTAButton className="text-center text-xs md:text-lg px-2 md:px-12 py-5 max-w-[500px] w-full bg-primary text-background font-bold hover:bg-primary/90 transition-all uppercase whitespace-nowrap overflow-hidden text-ellipsis">
               QUIERO APLICAR LA MÁSCARA AGORA
             </CTAButton>
             

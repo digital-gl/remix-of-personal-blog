@@ -20,11 +20,8 @@ const StickyBottomCTA = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 py-4 pb-6 flex items-center justify-center">
-        <CTAButton className="text-sm px-6 py-3 md:text-base md:px-10 md:py-4 whitespace-normal h-auto text-center flex flex-row items-center justify-center gap-2">
-          QUIERO APLICAR LA MÁSCARA AGORA <span className="flex items-center gap-1.5 ml-1">
-            <span className="text-[10px] md:text-xs opacity-70 line-through">97€</span>
-            <span className="font-bold">27€</span>
-          </span>
+        <CTAButton className="text-[10px] px-4 py-3 md:text-base md:px-10 md:py-4 whitespace-nowrap h-auto text-center flex flex-row items-center justify-center gap-1">
+          QUIERO APLICAR LA MÁSCARA DE <span className="line-through opacity-70">97€</span> POR 27€
         </CTAButton>
       </div>
     </div>
