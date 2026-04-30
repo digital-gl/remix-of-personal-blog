@@ -56,7 +56,15 @@ const PixelReveal = ({ isVisible }: { isVisible: boolean }) => {
             animate={{ opacity: 1, y: 0 }}
             className="w-full space-y-2"
           >
-            {["Avatar", "Embudo", "Objeciones", "Contenido", "Audiencia", "Técnico", "Finanzas"].map((part, i) => (
+            {[
+              "Fuga de Tráfico Frío", 
+              "Fricción en el Pago", 
+              "Barrera de Escepticismo", 
+              "Calidad del Clic", 
+              "Autoridad de Cuenta", 
+              "Estructura Operativa", 
+              "ROAS Ilusorio"
+            ].map((part, i) => (
               <div
                 key={i}
                 className="flex items-center gap-3 px-3 py-2 rounded-lg bg-background/50 border border-border/20"
