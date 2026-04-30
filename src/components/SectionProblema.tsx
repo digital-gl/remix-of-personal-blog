@@ -56,7 +56,15 @@ const PixelReveal = ({ isVisible }: { isVisible: boolean }) => {
             animate={{ opacity: 1, y: 0 }}
             className="w-full space-y-2"
           >
-            {["Avatar", "Embudo", "Objeciones", "Contenido", "Audiencia", "Técnico", "Finanzas"].map((part, i) => (
+            {[
+              "Fuga de Tráfico Frío", 
+              "Fricción en el Pago", 
+              "Barrera de Escepticismo", 
+              "Calidad del Clic", 
+              "Autoridad de Cuenta", 
+              "Estructura Operativa", 
+              "ROAS Ilusorio"
+            ].map((part, i) => (
               <div
                 key={i}
                 className="flex items-center gap-3 px-3 py-2 rounded-lg bg-background/50 border border-border/20"
@@ -86,9 +94,9 @@ const PixelReveal = ({ isVisible }: { isVisible: boolean }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
-              className="text-primary/60 font-mono text-xs mt-2 text-center"
+              className="text-primary font-mono text-xs mt-2 text-center"
             >
-              ✓ Sistema completo visible
+              ✓ Escáner preventivo completado
             </motion.p>
           </motion.div>
         ) : (
@@ -128,11 +136,10 @@ const SectionProblema = () => {
   const { ref, isVisible } = useScrollReveal(0.12);
 
   const lines = [
-    "Miras el ROAS. Miras el CPA.",
-    "Eso es una fotografía. Estática. Falsa.",
-    "Tu negocio es un sistema en movimiento.",
-    "Si tu avatar falla. Si tu embudo filtra.",
-    "La fotografía se ve bien. El banco está vacío.",
+    "Escalar a ciegas es financiar tu propia quiebra.",
+    "Descubrir el error mirando las métricas rojas de Meta es llegar tarde. El dinero ya se evaporó.",
+    "El Administrador de Anuncios solo te muestra la autopsia.",
+    "La Máscara de Corrección te da el diagnóstico exacto antes de inyectar el presupuesto.",
   ];
 
   return (
@@ -142,22 +149,21 @@ const SectionProblema = () => {
           {/* Left: Text */}
           <div className="space-y-6">
             <h2
-              className="text-gradient-yellow glow-yellow-text font-grotesk font-bold text-3xl md:text-4xl"
+              className="font-grotesk font-bold text-3xl md:text-4xl"
               style={{
                 opacity: isVisible ? 1 : 0,
                 animation: isVisible ? "cinematic-blur-in 1.5s ease-out forwards" : "none",
               }}
             >
-              EL SÍNDROME DE LA FOTOGRAFÍA.
+              <span className="text-primary glow-primary-text block">EL DIAGNÓSTICO PREVIO</span>
+              <span className="text-foreground">VS. LA AUTOPSIA FINANCIERA.</span>
             </h2>
 
             <div className="space-y-3">
               {lines.map((line, i) => (
                 <p
                   key={i}
-                  className={`font-grotesk text-base md:text-lg leading-relaxed ${
-                    i === 4 ? "text-foreground font-semibold" : "text-foreground/80"
-                  }`}
+                  className="font-grotesk text-base md:text-lg leading-relaxed text-foreground/80"
                   style={{
                     opacity: isVisible ? 1 : 0,
                     animation: isVisible
@@ -183,10 +189,10 @@ const SectionProblema = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block font-grotesk font-bold text-sm md:text-base px-6 py-3 rounded-lg 
-                  border-2 border-primary text-primary transition-all duration-300 hover:scale-105 
-                  hover:bg-primary/10 cursor-pointer"
+                  bg-primary text-black transition-all duration-300 hover:scale-105 
+                  hover:bg-primary/90 cursor-pointer shadow-[0_0_20px_rgba(155,255,0,0.3)]"
               >
-                VER LA PELÍCULA COMPLETA
+                APLICAR RIGOR A MI ESCALA AHORA
               </a>
             </div>
           </div>
