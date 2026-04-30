@@ -340,12 +340,14 @@ const SectionSolucion = () => {
           </p>
         </div>
 
+        <VerdictBlock isVisible={isVisible} />
+
         {/* CTA */}
         <div
           className="flex justify-center pt-4"
           style={{
             opacity: isVisible ? 1 : 0,
-            animation: isVisible ? "cinematic-up 1s ease-out 5.2s forwards" : "none",
+            animation: isVisible ? "cinematic-up 1s ease-out 7.5s forwards" : "none",
             animationFillMode: "both",
           }}
         >
