@@ -5,14 +5,9 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 const SectionOferta = () => {
   const { ref, isVisible } = useScrollReveal(0.12);
 
-  const checkmarks = [
-    "Estrategia: El modelo que el algoritmo sí acepta.",
-    "Personas: El nivel de consciencia que el tráfico frío exige.",
-    "Objeciones: Lo que frena la conversión cuando subes presupuesto.",
-    "Distribución: El factor de autoridad que baja tu CPM.",
-    "Calidad: Cómo filtrar la basura del Advantage+.",
-    "Procesos: La ingeniería que soporta la escala.",
-    "Datos: El tracking real que no te miente.",
+  const valueStack = [
+    { label: "La Plantilla RIGOR (Diagnóstico de 42 Puntos)", value: "57€" },
+    { label: "Desglose Táctico de los 7 Pilares Operativos", value: "40€" },
   ];
 
   return (
